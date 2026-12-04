@@ -1,0 +1,86 @@
+# ==============================================================================
+# Git Ignore Configuration - SecureVault
+# ==============================================================================
+
+# --- Python & Bytecode Artifacts ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Python Virtual Environments ---
+venv/
+.venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# --- Testing & Code Quality Cache ---
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDEs and Text Editors ---
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+# Allow .vscode/settings.json for shared project interpreter/linter config,
+# but ignore workspace state and local history
+.vscode/*
+!.vscode/settings.json
+
+# --- Operating System Files ---
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+*.stackdump
+[Dd]esktop.ini
+$RECYCLE.BIN/
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# --- Secrets, Credentials & Sensitive Data (CRITICAL FOR SECURITY) ---
+# Never commit credentials, private keys, or passwords
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.p12
+*.cert
+*.crt
+*.secret
+secrets.json
+passwords.txt
+password*.txt
+*.enc
+*.dec
+*.vault

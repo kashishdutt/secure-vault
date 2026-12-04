@@ -18,40 +18,62 @@ Password-based **AES-256-GCM** file and image encryption vault with chunked stre
 - [`cryptography>=42.0.0`](https://pypi.org/project/cryptography/)
 - `tkinter` (included with standard Python installers on Windows/macOS; on Linux install `python3-tk` if missing)
 
-## Installation
+## How to Run
+
+### 1. Get the code & install dependency
 
 ```bash
 git clone https://github.com/OGARSH/secure-vault.git
 cd secure-vault
 
+# Recommended: create and activate a virtual environment
 python -m venv venv
-# Windows (PowerShell)
+# Windows (PowerShell):
 .\venv\Scripts\Activate.ps1
-# macOS / Linux
+# Windows (CMD):
+venv\Scripts\activate.bat
+# macOS / Linux:
 source venv/bin/activate
 
 pip install -r requirements.txt
-# Or install as a package (registers `secure-vault` and `secure-vault-gui` commands)
+# Optional: install as an editable package to register `secure-vault` and `secure-vault-gui`
 pip install -e .
 ```
 
-## Usage
+> **Note:** If you already have `cryptography>=42.0.0` installed in your global Python environment, you can skip creating a `venv` and run `python -m secure_vault ...` directly from the repository root.
 
-You can invoke the tool via `python -m secure_vault ...` or (after `pip install -e .`) directly via `secure-vault` / `secure-vault-gui`.
-
-### Desktop GUI
+### 2. Launch the Desktop GUI (Recommended for interactive use)
 
 ```bash
 python -m secure_vault gui
-# or
+# Equivalent alternatives:
 python -m secure_vault --gui
-# or (if installed)
+python -m secure_vault.gui
+# Or, if installed via `pip install -e .`:
 secure-vault-gui
 ```
 
-The GUI provides three tabs: **Single File**, **Batch Folder**, and **System Specs**.
+In the GUI window:
+1. **Single File tab**: Click **Browse...** to choose a file (or `.vault` file), enter your passphrase (optionally check **Securely shred original file after encryption**), then click **Encrypt File** or **Decrypt File**.
+2. **Batch Folder tab**: Click **Browse Folder...** to pick a directory, enter a passphrase, toggle **Process subdirectories recursively** / **Shred plaintext files after encryption**, and click **Batch Encrypt Directory** or **Batch Decrypt Directory**.
+3. **System Specs tab**: View cipher, KDF, memory, and integrity details.
 
-### CLI Commands
+### 3. Run from the Command Line (CLI)
+
+From the project root (replace `python -m secure_vault` with `secure-vault` if installed via `pip install -e .`):
+
+```bash
+# Show app info and available commands
+python -m secure_vault info
+
+# Encrypt a file (prompts securely for passphrase if -p is omitted)
+python -m secure_vault encrypt path/to/file.png
+
+# Decrypt a .vault file
+python -m secure_vault decrypt path/to/file.png.vault
+```
+
+## CLI & Python API Reference
 
 Show application specs and available commands:
 

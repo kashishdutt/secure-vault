@@ -165,4 +165,4 @@ secure-vault/
 
 ## Authors
 
-- **Kashish & Aarushi** (v1.0.0)
+- **Kashish,Aarushi & Arsh** (v1.0.0)
